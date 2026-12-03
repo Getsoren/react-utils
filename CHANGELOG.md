@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.40.1](https://github.com/getsoren/react-utils/compare/1.40.0...1.40.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **useDebounce:** read the latest onDebounce callback ([eb3e797](https://github.com/getsoren/react-utils/commit/eb3e797b53439eb0e772247d1676df4c7012eb54))
+
 ## [1.40.0](https://github.com/getsoren/react-utils/compare/1.39.0...1.40.0) (2026-11-20)
 
 
