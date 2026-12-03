@@ -14,9 +14,10 @@ type Delay = number;
  */
 const useDebounce = <T>(value: T, delayOrOptions?: Delay | Options): T => {
   const isNumberOption = typeof delayOrOptions === "number";
-  const onDebounceRef = useRef(isNumberOption ? undefined : delayOrOptions?.onDebounce);
+  const onDebounceRef = useRef(isNumberOption ? undefined : delayOrOptions?.onDebounce); // The latest callback, not the one of the first render: it reads the caller's state as it is when the delay ends
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
   const { delay = 500 } = isNumberOption || !delayOrOptions ? { delay: delayOrOptions } : delayOrOptions;
+  onDebounceRef.current = isNumberOption ? undefined : delayOrOptions?.onDebounce;
 
   // Debounce the value
   useEffect(() => {
