@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.41.0](https://github.com/getsoren/react-utils/compare/1.40.1...1.41.0) (2026-12-04)
+
+
+### Features
+
+* **useScrollIntoView:** scroll an element into view once a condition holds ([d7e4b7a](https://github.com/getsoren/react-utils/commit/d7e4b7a09aa423b81ec736433f95003925e65fe2))
+
 ## [1.40.1](https://github.com/getsoren/react-utils/compare/1.40.0...1.40.1) (2026-12-03)
 
 
