@@ -190,6 +190,25 @@ const isInView = useInView(ref, {
 
 ---
 
+#### `useScrollIntoView(ref, options?)`
+Scrolls an element into view each time `enabled` turns true: on mount by default, or once a condition holds.
+
+```typescript
+// A link such as /orders/42?documents lands on the documents, once the page has its final height
+const cardRef = useRef<HTMLDivElement>(null);
+
+useScrollIntoView(cardRef, { enabled: hasDocumentsParam && !isLoading });
+
+<Card ref={cardRef}>...</Card>
+```
+
+**Parameters:**
+- `ref`: The ref of the element to scroll to
+- `options.enabled`: Scrolls each time it turns `true` (default: `true`). Keep it `false` until the data that sizes the page is loaded: scrolled to earlier, the element is pushed out of view when the page grows
+- `options.behavior`, `options.block`, `options.inline`: The `ScrollIntoViewOptions` (default: `behavior: 'smooth'`, `block: 'start'`)
+
+---
+
 #### `useDocumentTitle(title)`
 Manages document title declaratively.
 

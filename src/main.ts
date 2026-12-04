@@ -23,6 +23,8 @@ export * from "@/hooks/useLocalStorage/useLocalStorage";
 export { default as useLocalStorage } from "@/hooks/useLocalStorage/useLocalStorage";
 export * from "@/hooks/useScript/useScript";
 export { default as useScript } from "@/hooks/useScript/useScript";
+export * from "@/hooks/useScrollIntoView/useScrollIntoView";
+export { default as useScrollIntoView } from "@/hooks/useScrollIntoView/useScrollIntoView";
 export * from "@/hooks/useSessionStorage/useSessionStorage";
 export { default as useSessionStorage } from "@/hooks/useSessionStorage/useSessionStorage";
 export * from "@/hooks/useToggle/useToggle";
