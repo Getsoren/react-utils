@@ -12,13 +12,28 @@ export interface GpsCoordinates {
 const DECIMAL_PAIR = /^(-?\d{1,2}\.\d+)(?:\s*[,;]\s*|\s+)(-?\d{1,3}\.\d+)$/;
 
 /**
+ * "43,321306 5,375944", with decimal commas: a comma alone cannot separate the two numbers, a space or a semicolon does
+ */
+const COMMA_DECIMAL_PAIR = /^(-?\d{1,2},\d+)(?:\s*;\s*|,?\s+)(-?\d{1,3},\d+)$/;
+
+/**
  * One side of a point as maps copy it, seconds optional: 43°19'16.7"N, with straight or typographic marks
  */
-const DMS_ANGLE = String.raw`(\d{1,3})\s*[°º]\s*(\d{1,2})\s*['’′]\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:["”″]|''|’’|′′)\s*)?`;
+const DMS_ANGLE = String.raw`(\d{1,3})\s*[°º˚]\s*(\d{1,2})\s*['’′´]\s*(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:["”″]|''|’’|′′|´´)\s*)?`;
 const DMS_PAIR = new RegExp(String.raw`^${DMS_ANGLE}([NS])\s*[,;]?\s*${DMS_ANGLE}([EW])$`, "i");
 
-const toDecimalDegrees = (hemisphere: string, degrees: string, minutes: string, seconds = "0"): number => {
-  const degreesSum = Number(degrees) + Number(minutes) / 60 + Number(seconds.replace(",", ".")) / 3600;
+const toNumber = (text: string): number => Number(text.replace(",", "."));
+
+/**
+ * Null when the minutes or the seconds run over: a typing mistake must not move the point somewhere else. Sixty
+ * seconds are kept, what maps write when they round 59.99 up
+ */
+const toDecimalDegrees = (hemisphere: string, degrees: string, minutes: string, seconds = "0"): number | null => {
+  if (Number(minutes) >= 60 || toNumber(seconds) > 60) {
+    return null;
+  }
+
+  const degreesSum = Number(degrees) + Number(minutes) / 60 + toNumber(seconds) / 3600;
   // Seven decimals are a centimetre: the rest is division noise
   const value = Number(degreesSum.toFixed(7));
   return /[SW]/i.test(hemisphere) ? -value : value;
@@ -29,14 +44,13 @@ const readCoordinates = (text: string): GpsCoordinates | null => {
 
   if (dms) {
     const [, latDegrees, latMinutes, latSeconds, latHemisphere, lngDegrees, lngMinutes, lngSeconds, lngHemisphere] = dms;
-    return {
-      lat: toDecimalDegrees(latHemisphere, latDegrees, latMinutes, latSeconds),
-      lng: toDecimalDegrees(lngHemisphere, lngDegrees, lngMinutes, lngSeconds),
-    };
+    const lat = toDecimalDegrees(latHemisphere, latDegrees, latMinutes, latSeconds);
+    const lng = toDecimalDegrees(lngHemisphere, lngDegrees, lngMinutes, lngSeconds);
+    return lat === null || lng === null ? null : { lat, lng };
   }
 
-  const decimal = text.match(DECIMAL_PAIR);
-  return decimal && { lat: Number(decimal[1]), lng: Number(decimal[2]) };
+  const decimal = text.match(DECIMAL_PAIR) ?? text.match(COMMA_DECIMAL_PAIR);
+  return decimal && { lat: toNumber(decimal[1]), lng: toNumber(decimal[2]) };
 };
 
 /**
