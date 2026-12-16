@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.42.1](https://github.com/getsoren/react-utils/compare/1.42.0...1.42.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **parseGpsCoordinates:** refuse minutes and seconds that run over, read decimal commas ([eb0c3f5](https://github.com/getsoren/react-utils/commit/eb0c3f5683012597c85a6b52e502e1529d0cd6e3))
+
 ## [1.42.0](https://github.com/getsoren/react-utils/compare/1.41.0...1.42.0) (2026-12-16)
 
 
