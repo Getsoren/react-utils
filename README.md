@@ -430,6 +430,20 @@ getDecimalSeparator('en');     // "."
 />
 ```
 
+#### GPS Coordinates
+```typescript
+import { parseGpsCoordinates } from '@getsoren/react-utils';
+
+// Degrees, minutes and seconds, as maps copy them
+parseGpsCoordinates(`48°51'24.1"N 2°21'07.9"E`); // { lat: 48.8566944, lng: 2.3521944 }
+
+// Decimal degrees
+parseGpsCoordinates('48.856694, 2.352194'); // { lat: 48.856694, lng: 2.352194 }
+
+// Anything else, or a point that is not on the map
+parseGpsCoordinates('10 Rue de Rivoli, Paris'); // null
+```
+
 #### Platform Detection
 
 ```typescript
