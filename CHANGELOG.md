@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.42.0](https://github.com/getsoren/react-utils/compare/1.41.0...1.42.0) (2026-12-16)
+
+
+### Features
+
+* add parseCoordinates to read typed GPS coordinates ([be85b63](https://github.com/getsoren/react-utils/commit/be85b6315ae3d4f5714a8356794cba64444fdd83))
+
 ## [1.41.0](https://github.com/getsoren/react-utils/compare/1.40.1...1.41.0) (2026-12-04)
 
 
