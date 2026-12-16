@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import parseCoordinates from "@/utils/geo/parseCoordinates/parseCoordinates";
+import parseGpsCoordinates from "@/utils/geo/parseGpsCoordinates/parseGpsCoordinates";
 
-describe("parseCoordinates", () => {
+describe("parseGpsCoordinates", () => {
   it.each([
     ["as maps copy them", `48°51'24.1"N 2°21'07.9"E`, 48.856694, 2.352194],
     ["separated by a comma", `48°51'24.1"N, 2°21'07.9"E`, 48.856694, 2.352194],
@@ -13,7 +13,7 @@ describe("parseCoordinates", () => {
     ["in decimal degrees", "48.856694, 2.352194", 48.856694, 2.352194],
     ["in decimal degrees, separated by a space", "-33.448611 -70.669167", -33.448611, -70.669167],
   ])("reads coordinates %s", (_, text, lat, lng) => {
-    const coordinates = parseCoordinates(text);
+    const coordinates = parseGpsCoordinates(text);
 
     expect(coordinates?.lat).toBeCloseTo(lat, 5);
     expect(coordinates?.lng).toBeCloseTo(lng, 5);
@@ -29,6 +29,6 @@ describe("parseCoordinates", () => {
     "48.85, 190.5",
     "48.856694, 2.352194 Paris",
   ])("leaves %j alone", (text) => {
-    expect(parseCoordinates(text)).toBeNull();
+    expect(parseGpsCoordinates(text)).toBeNull();
   });
 });

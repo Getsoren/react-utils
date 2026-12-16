@@ -1,7 +1,7 @@
 /**
  * A point on the map, in decimal degrees
  */
-export interface Coordinates {
+export interface GpsCoordinates {
   lat: number;
   lng: number;
 }
@@ -24,7 +24,7 @@ const toDecimalDegrees = (hemisphere: string, degrees: string, minutes: string, 
   return /[SW]/i.test(hemisphere) ? -value : value;
 };
 
-const readCoordinates = (text: string): Coordinates | null => {
+const readCoordinates = (text: string): GpsCoordinates | null => {
   const dms = text.match(DMS_PAIR);
 
   if (dms) {
@@ -43,9 +43,9 @@ const readCoordinates = (text: string): Coordinates | null => {
  * The point a text gives as GPS coordinates, latitude first, in degrees, minutes and seconds or in decimal degrees.
  * Null when the text is anything else, or a point that is not on the map
  */
-const parseCoordinates = (text: string): Coordinates | null => {
+const parseGpsCoordinates = (text: string): GpsCoordinates | null => {
   const coordinates = readCoordinates(text.trim());
   return coordinates && Math.abs(coordinates.lat) <= 90 && Math.abs(coordinates.lng) <= 180 ? coordinates : null;
 };
 
-export default parseCoordinates;
+export default parseGpsCoordinates;
