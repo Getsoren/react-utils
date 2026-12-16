@@ -57,6 +57,8 @@ export * from "@/utils/file/isDocumentFile/isDocumentFile";
 export { default as isDocumentFile } from "@/utils/file/isDocumentFile/isDocumentFile";
 export * from "@/utils/file/isPdfName/isPdfName";
 export { default as isPdfName } from "@/utils/file/isPdfName/isPdfName";
+export { default as isOnlyGpsCoordinates } from "@/utils/geo/isOnlyGpsCoordinates/isOnlyGpsCoordinates";
+export { default as mayHoldGpsCoordinates } from "@/utils/geo/mayHoldGpsCoordinates/mayHoldGpsCoordinates";
 export * from "@/utils/geo/parseGpsCoordinates/parseGpsCoordinates";
 export { default as parseGpsCoordinates } from "@/utils/geo/parseGpsCoordinates/parseGpsCoordinates";
 export * from "@/utils/is/isArray/isArray";
