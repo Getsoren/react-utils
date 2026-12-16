@@ -57,6 +57,8 @@ export * from "@/utils/file/isDocumentFile/isDocumentFile";
 export { default as isDocumentFile } from "@/utils/file/isDocumentFile/isDocumentFile";
 export * from "@/utils/file/isPdfName/isPdfName";
 export { default as isPdfName } from "@/utils/file/isPdfName/isPdfName";
+export * from "@/utils/geo/parseCoordinates/parseCoordinates";
+export { default as parseCoordinates } from "@/utils/geo/parseCoordinates/parseCoordinates";
 export * from "@/utils/is/isArray";
 export { default as isArray } from "@/utils/is/isArray";
 export * from "@/utils/is/isBoolean";
