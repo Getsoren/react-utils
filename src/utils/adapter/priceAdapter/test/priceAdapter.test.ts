@@ -1,5 +1,5 @@
 import { describe, expect } from "vitest";
-import priceAdapter from "@/utils/adapter/priceAdapter";
+import priceAdapter from "@/utils/adapter/priceAdapter/priceAdapter";
 
 describe("priceAdapter", () => {
   test("default local price", () => {

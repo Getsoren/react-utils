@@ -1,35 +1,4 @@
-import upperFirst from "@/utils/string/upperFirst/upperFirst";
-
-// Particles kept lowercase inside French (and common romance) place and street names.
-const PARTICLES = new Set([
-  "a",
-  "à",
-  "au",
-  "aux",
-  "d",
-  "da",
-  "de",
-  "del",
-  "des",
-  "di",
-  "du",
-  "e",
-  "el",
-  "en",
-  "et",
-  "l",
-  "la",
-  "le",
-  "les",
-  "lès",
-  "los",
-  "sous",
-  "sur",
-  "y",
-]);
-
-// A word is a run of anything that is not a separator (space, hyphen, straight or curly apostrophe).
-const WORD_REGEX = /[^\s\-'’]+/g;
+import capitalizeUppercase from "@/utils/string/capitalizeUppercase/capitalizeUppercase";
 
 /**
  * Turns an ALL-CAPS address label into its typographic casing, and leaves anything else untouched:
@@ -43,26 +12,6 @@ const WORD_REGEX = /[^\s\-'’]+/g;
  *   capitalizeAddress("L'HAŸ-LES-ROSES") -> "L'Haÿ-les-Roses"
  * @param value
  */
-const capitalizeAddress = (value?: string | null): string | undefined => {
-  if (!value) {
-    return undefined;
-  }
-
-  if (value !== value.toUpperCase()) {
-    return value;
-  }
-
-  let isFirstWord = true;
-
-  return value.toLowerCase().replace(WORD_REGEX, (word) => {
-    if (!isFirstWord && PARTICLES.has(word)) {
-      return word;
-    }
-
-    isFirstWord = false;
-
-    return upperFirst(word);
-  });
-};
+const capitalizeAddress = (value?: string | null): string | undefined => (value ? capitalizeUppercase(value) : undefined);
 
 export default capitalizeAddress;

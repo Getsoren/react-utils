@@ -371,12 +371,14 @@ getObjectValue(obj, 'car.color.red', 'not found');   // "not found"
 #### String Manipulation
 
 ```typescript
-import { capitalize, capitalizeWords, toReadableName, upperFirst } from '@getsoren/react-utils';
+import { capitalize, capitalizeName, capitalizeWords, capitalizeFirstLetter } from '@getsoren/react-utils';
 
 capitalize('hello world');     // "Hello world"
 capitalizeWords('hello world'); // "Hello World"
-upperFirst('pEMP 12m');        // "PEMP 12m" — the rest kept as written, unlike capitalize
-toReadableName('KILOUTOU - QUETIGNY [avec chauffeur]'); // "Kiloutou - Quetigny [avec chauffeur]" — notes and mixed case kept
+capitalizeFirstLetter('pEMP 12m');        // "PEMP 12m" — the rest kept as written, unlike capitalize
+capitalizeName('KILOUTOU - QUETIGNY [avec chauffeur]'); // "Kiloutou - Quetigny [avec chauffeur]" — notes and mixed case kept
+capitalizeName('PELLE 7-14T');                          // "Pelle 7-14T" — words with a digit kept
+capitalizeName('PEMP', { keepSingleWord: true });       // "PEMP" — may be an acronym
 ```
 
 #### Number Conversion

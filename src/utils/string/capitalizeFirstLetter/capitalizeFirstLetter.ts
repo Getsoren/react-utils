@@ -1,9 +1,9 @@
 /**
  * Uppercase the first letter of a string and keep the rest as written, unlike `capitalize` which lowercases it
- * Example: upperFirst("pEMP 12m") -> "PEMP 12m"
+ * Example: capitalizeFirstLetter("pEMP 12m") -> "PEMP 12m"
  * @param string
  */
-const upperFirst = (string?: unknown): string => {
+const capitalizeFirstLetter = (string?: unknown): string => {
   if (!string || typeof string !== "string") {
     return "";
   }
@@ -11,4 +11,4 @@ const upperFirst = (string?: unknown): string => {
   return string.charAt(0).toUpperCase() + string.slice(1);
 };
 
-export default upperFirst;
+export default capitalizeFirstLetter;
