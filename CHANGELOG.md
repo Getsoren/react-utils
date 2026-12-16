@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.0](https://github.com/getsoren/react-utils/compare/1.42.1...2.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* toReadableName is replaced by capitalizeName, and upperFirst by
+capitalizeFirstLetter.
+
+### Features
+
+* name the string helpers after what they capitalize ([e68f770](https://github.com/getsoren/react-utils/commit/e68f770c5a0b7b603ec6dfda3bb5944622d8deff))
+
 ## [1.42.1](https://github.com/getsoren/react-utils/compare/1.42.0...1.42.1) (2026-12-16)
 
 
