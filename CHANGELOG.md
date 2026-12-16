@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.0](https://github.com/getsoren/react-utils/compare/2.0.0...2.1.0) (2026-12-16)
+
+
+### Features
+
+* add isOnlyGpsCoordinates and mayHoldGpsCoordinates to spot typed coordinates ([ee8f079](https://github.com/getsoren/react-utils/commit/ee8f0794b97f4781cc159de6019c346c5cbbb347))
+
 ## [2.0.0](https://github.com/getsoren/react-utils/compare/1.42.1...2.0.0) (2026-12-16)
 
 
