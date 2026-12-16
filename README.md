@@ -434,7 +434,7 @@ getDecimalSeparator('en');     // "."
 
 #### GPS Coordinates
 ```typescript
-import { parseGpsCoordinates } from '@getsoren/react-utils';
+import { isOnlyGpsCoordinates, mayHoldGpsCoordinates, parseGpsCoordinates } from '@getsoren/react-utils';
 
 // Degrees, minutes and seconds, as maps copy them
 parseGpsCoordinates(`48°51'24.1"N 2°21'07.9"E`); // { lat: 48.8566944, lng: 2.3521944 }
@@ -445,6 +445,14 @@ parseGpsCoordinates('48,856694 2,352194'); // { lat: 48.856694, lng: 2.352194 }
 
 // Anything else, minutes or seconds that run over, or a point that is not on the map
 parseGpsCoordinates('10 Rue de Rivoli, Paris'); // null
+
+// Nothing but coordinates, even half typed or badly written: no address to suggest for them
+isOnlyGpsCoordinates('43°19');                         // true
+isOnlyGpsCoordinates('43.321306, 5.375944 Marseille'); // false
+
+// Coordinates somewhere in the text, with a wide doubt: not to be left to an address search
+mayHoldGpsCoordinates('43.321306, 5.375944 Marseille'); // true
+mayHoldGpsCoordinates('10 Rue de Rivoli, Paris');       // false
 ```
 
 #### Platform Detection
