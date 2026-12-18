@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.3.0](https://github.com/getsoren/react-utils/compare/2.2.0...2.3.0) (2026-12-18)
+
+
+### Features
+
+* **capitalizeWords:** add a keepWordsWithDigits option to leave codes as written ([107d154](https://github.com/getsoren/react-utils/commit/107d154ca305b5ccc660829cb428eca52683367f))
+
 ## [2.2.0](https://github.com/getsoren/react-utils/compare/2.1.0...2.2.0) (2026-12-18)
 
 
