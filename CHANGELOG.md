@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.2.0](https://github.com/getsoren/react-utils/compare/2.1.0...2.2.0) (2026-12-18)
+
+
+### Features
+
+* **capitalizeWords:** add a separators option to capitalize words joined by other signs ([efcbe1a](https://github.com/getsoren/react-utils/commit/efcbe1a9728adea8fede157fdc5f4d1e2ea94e5a))
+
 ## [2.1.0](https://github.com/getsoren/react-utils/compare/2.0.0...2.1.0) (2026-12-16)
 
 
