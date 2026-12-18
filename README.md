@@ -376,6 +376,7 @@ import { capitalize, capitalizeName, capitalizeWords, capitalizeFirstLetter } fr
 capitalize('hello world');     // "Hello world"
 capitalizeWords('hello world'); // "Hello World"
 capitalizeWords('MAC_NAOURS LE-GRAÇAY', { separators: ['_', '-'] }); // "Mac_Naours Le-Graçay"
+capitalizeWords('09MAG370_ERREUR', { keepWordsWithDigits: true, separators: ['_'] }); // "09MAG370_Erreur"
 capitalizeFirstLetter('pEMP 12m');        // "PEMP 12m" — the rest kept as written, unlike capitalize
 capitalizeName('KILOUTOU - QUETIGNY [avec chauffeur]'); // "Kiloutou - Quetigny [avec chauffeur]" — notes and mixed case kept
 capitalizeName('PELLE 7-14T');                          // "Pelle 7-14T" — words with a digit kept
