@@ -33,4 +33,18 @@ describe("capitalizeWords", () => {
     expect(capitalizeWords({})).toBe("");
     expect(capitalizeWords([])).toBe("");
   });
+
+  it("should keep a word joined by another sign as one word by default", () => {
+    expect(capitalizeWords("MAC_NAOURS LE-GRAÇAY")).toBe("Mac_naours Le-graçay");
+  });
+
+  it("should capitalize the words joined by the separators it is given", () => {
+    expect(capitalizeWords("MAC_NAOURS_BOCAGE_AEP_26_30", { separators: ["_", "-"] })).toBe("Mac_Naours_Bocage_Aep_26_30");
+    expect(capitalizeWords("RHZ NOHANT LE Graçay-0912", { separators: ["_", "-"] })).toBe("Rhz Nohant Le Graçay-0912");
+    expect(capitalizeWords("saint-jean-de-luz", { separators: ["-"] })).toBe("Saint-Jean-De-Luz");
+  });
+
+  it("should take a separator that means something in a regular expression as written", () => {
+    expect(capitalizeWords("a.b|c", { separators: ["."] })).toBe("A.B|c");
+  });
 });
