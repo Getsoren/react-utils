@@ -47,4 +47,17 @@ describe("capitalizeWords", () => {
   it("should take a separator that means something in a regular expression as written", () => {
     expect(capitalizeWords("a.b|c", { separators: ["."] })).toBe("A.B|c");
   });
+
+  it("should lowercase a word holding a digit by default", () => {
+    expect(capitalizeWords("09MAG370_ERREUR", { separators: ["_"] })).toBe("09mag370_Erreur");
+  });
+
+  it("should leave a word holding a digit as written when asked", () => {
+    const options = { keepWordsWithDigits: true, separators: ["_", "-"] };
+
+    expect(capitalizeWords("09MAG370_ERREUR RÉORG - MAGASIN GIRONDE", options)).toBe("09MAG370_Erreur Réorg - Magasin Gironde");
+    expect(capitalizeWords("17110TLE_TLE MANCHE - T. VARIN", options)).toBe("17110TLE_Tle Manche - T. Varin");
+    expect(capitalizeWords("PELLE 7-14T", options)).toBe("Pelle 7-14T");
+    expect(capitalizeWords("RHZ NOHANT LE Graçay-0912", options)).toBe("Rhz Nohant Le Graçay-0912");
+  });
 });
